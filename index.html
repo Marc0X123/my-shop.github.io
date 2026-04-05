@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop Fashion Sister - Tienda de Ropa Femenina</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f7f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: #1f1b2e;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: #e9b8d4;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav li {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        nav li:hover {
+            color: #e9b8d4;
+        }
+
+        /* Sección hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #1f1b2e 0%, #3a2b4a 40%, #f7f4f8 100%);
+            color: #fff;
+        }
+
+        .hero-text {
+            flex: 1 1 320px;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .hero-text .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background-color: #e9b8d4;
+            color: #1f1b2e;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .hero-text .btn:hover {
+            background-color: #f1c7df;
+        }
+
+        .hero-image {
+            flex: 1 1 320px;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 320px;
+            border-radius: 20px;
+            background: radial-gradient(circle at top, #f1c7df, #1f1b2e);
+        }
+
+        /* Sección catálogo */
+        .section {
+            padding: 50px 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #1f1b2e;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Puedes reemplazar estos degradados por fotos reales */
+        style="background-image: url('img/bikini_amarillo.jpg');"
+
+        }
+
+        .img-blusa-seda {
+            background-image: linear-gradient(135deg, #fbe9f4, #f3c1dd);
+        }
+
+        .img-traje-pantalon {
+            background-image: linear-gradient(135deg, #d7d7e0, #9c9cb5);
+        }
+
+        .img-vestido-largo {
+            background-image: linear-gradient(135deg, #2b1f3b, #e9b8d4);
+        }
+
+        .product-body {
+            padding: 18px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1f1b2e;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: #b03c7f;
+        }
+
+        .product-detail {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background-color: #f1e3f4;
+            color: #5b3b6b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sección detalles generales */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .detail-box {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .detail-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f1b2e;
+        }
+
+        .detail-text {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Sección sobre nosotros */
+        .about {
+            background-color: #1f1b2e;
+            color: #f7f4f8;
+        }
+
+        .about-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-inner p {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        /* Sección contacto */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .contact-box {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .contact-box p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #1f1b2e;
+            color: #aaa;
+            text-align: center;
+            padding: 18px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="logo">
+            Shop <span>Fashion Sister</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#detalles">Detalles</a></li>
+                <li><a href="#nosotras">Nosotras</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ====== Hero (con rotador de productos integrado) ======
+     Reemplaza exactamente este bloque por tu sección .hero actual.
+     Mantengo la estructura y clases originales; solo sustituyo
+     el contenido de .hero-image por el rotador que pediste.
+=========================================================== -->
+
+<!-- Estilos específicos para el rotador (puedes moverlos a tu CSS principal) -->
+<style>
+/* Rotador: diseño y animación (dentro del hero) */
+.rotator-container {
+  width: 360px;
+  max-width: 40vw;
+  min-width: 260px;
+  margin-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  font-family: inherit;
+}
+
+.rotator-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Cada imagen dentro del viewport */
+.rotator-viewport img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(.2,.9,.2,1), opacity 0.6s ease;
+  will-change: transform, opacity;
+  background-color: #fff;
+}
+
+/* Estado visible */
+.rotator-viewport img.visible {
+  transform: translateX(0%);
+  opacity: 1;
+}
+
+/* Estado de salida (se desliza a la izquierda) */
+.rotator-viewport img.exit {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* Pie pequeño con nombre o precio */
+.rotator-caption {
+  font-size: 0.95rem;
+  color: #333;
+  text-align: center;
+  padding: 6px 8px;
+  background: transparent;
+}
+
+/* Ajustes responsivos para el hero */
+@media (max-width: 900px) {
+  .rotator-container { max-width: 46vw; width: 300px; margin-left: 12px; }
+}
+@media (max-width: 480px) {
+  .rotator-container { width: 220px; max-width: 46vw; margin-left: 8px; }
+  .rotator-caption { font-size: 0.85rem; }
+}
+
+/* Aseguro que el hero mantenga su layout original */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 20px;
+}
+.hero-text { flex: 1 1 50%; }
+.hero-image { flex: 0 0 auto; display:flex; align-items:flex-start; }
+.hero-image-placeholder { display:none; } /* se reemplaza por el rotador */
+</style>
+
+<!-- Sección principal / Hero (reemplaza tu bloque actual por este) -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Elegancia femenina en cada detalle</h1>
+    <p>
+      Shop Fashion Sister es una tienda de ropa femenina de corte elegante,
+      pensada para mujeres que aman la sofisticación, la calidad y el estilo
+      atemporal.
+    </p>
+    <p>
+      Descubre vestidos, blusas y conjuntos diseñados para resaltar tu presencia
+      en cada ocasión especial.
+    </p>
+    <a href="#catalogo" class="btn">Ver catálogo</a>
+  </div>
+
+  <!-- Aquí va el rotador integrado en lugar de .hero-image-placeholder -->
+  <div class="hero-image">
+    <div id="product-rotator" class="rotator-container" aria-live="polite" aria-label="Productos destacados">
+      <div class="rotator-viewport">
+        <!-- Las imágenes se insertan dinámicamente aquí -->
+      </div>
+      <div class="rotator-caption" id="rotatorCaption" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Script del rotador: pegar justo antes de </body> o dejar aquí al final del documento -->
+<!-- Reemplaza el script del rotador por este bloque (pegar antes de </body>) -->
+<!-- Script robusto del rotador (reemplaza el script anterior; pegar antes de </body>) -->
+<script>
+/* Rotador simple y robusto - reemplaza el script anterior */
+(function(){
+  const items = [
+    { src: 'img/bikini_amarillo.JPG', title: 'Bikini Amarillo — 20 USD' },
+    { src: 'img/body-blanco.jpg', title: 'Body Blanco Elegante — 25 USD' },
+    { src: 'img/vestido-elegante rosado.jpg', title: 'Vestido Elegante Rosado — 30 USD' },
+    { src: 'img/juego de saya-rosado.jpg', title: 'Juego de Saya Rosado — 45 USD' }
+  ];
+
+  const DISPLAY_MS = 1500;
+  const TRANS_MS = 600;
+
+  const viewport = document.querySelector('#product-rotator .rotator-viewport');
+  const caption = document.getElementById('rotatorCaption');
+  if (!viewport) return console.error('Rotador: contenedor no encontrado');
+
+  // Asegurar estilos mínimos para visibilidad
+  const style = document.createElement('style');
+  style.textContent = `
+    #product-rotator .rotator-viewport img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transform:translateX(100%); transition: transform ${TRANS_MS}ms ease, opacity ${TRANS_MS}ms ease; z-index:1; display:block; }
+    #product-rotator .rotator-viewport img.visible { opacity:1; transform:translateX(0%); z-index:2; }
+    #product-rotator .rotator-viewport img.exit { opacity:0; transform:translateX(-100%); z-index:1; }
+  `;
+  document.head.appendChild(style);
+
+  // Crear imgs
+  const imgs = items.map(it => {
+    const img = document.createElement('img');
+    img.src = it.src;
+    img.alt = it.title;
+    img.dataset.title = it.title;
+    img.classList.remove('visible','exit');
+    // forzar display block y evitar pointer events
+    img.style.display = 'block';
+    img.style.pointerEvents = 'none';
+    viewport.appendChild(img);
+    return img;
+  });
+
+  // Filtrar imágenes que carguen correctamente
+  const valid = [];
+  let checked = 0;
+  imgs.forEach((img, i) => {
+    img.addEventListener('load', () => {
+      valid.push(img);
+      checked++;
+      if (checked === 1) startLoop(); // iniciar cuando la primera válida cargue
+    });
+    img.addEventListener('error', () => {
+      console.warn('Rotador: error cargando', img.src);
+      checked++;
+      // si ninguna válida y ya revisadas todas, mostrar placeholder
+      if (checked === imgs.length && valid.length === 0) showPlaceholder();
+    });
+    // Si ya estaba en cache
+    if (img.complete && img.naturalWidth > 0) {
+      // simular load
+      valid.push(img);
+      checked++;
+    }
+  });
+
+  // Si todas estaban en cache y hay al menos una válida
+  if (checked > 0 && valid.length > 0) startLoop();
+
+  function showPlaceholder(){
+    viewport.innerHTML = '';
+    const ph = document.createElement('div');
+    ph.style.width = '100%';
+    ph.style.height = '100%';
+    ph.style.display = 'flex';
+    ph.style.alignItems = 'center';
+    ph.style.justifyContent = 'center';
+    ph.style.color = '#666';
+    ph.textContent = 'No hay imágenes disponibles';
+    viewport.appendChild(ph);
+    if (caption) caption.textContent = '';
+  }
+
+  function startLoop(){
+    // si no hay válidas, placeholder
+    if (valid.length === 0) return showPlaceholder();
+
+    // asegurar que la primera visible esté marcada
+    valid.forEach(i => i.classList.remove('visible','exit'));
+    valid[0].classList.add('visible');
+    if (caption) caption.textContent = valid[0].dataset.title || '';
+
+    let idx = 0;
+    setInterval(() => {
+      const prev = idx;
+      idx = (idx + 1) % valid.length;
+      const prevImg = valid[prev];
+      const nextImg = valid[idx];
+
+      // preparar next
+      nextImg.classList.remove('exit');
+      void nextImg.offsetWidth;
+      nextImg.classList.add('visible');
+      if (caption) caption.textContent = nextImg.dataset.title || '';
+
+      // hacer salir prev
+      if (prevImg && prevImg !== nextImg) {
+        prevImg.classList.remove('visible');
+        prevImg.classList.add('exit');
+        setTimeout(() => {
+          prevImg.classList.remove('exit');
+          prevImg.style.transform = 'translateX(100%)';
+          prevImg.style.opacity = '0';
+        }, TRANS_MS + 20);
+      }
+    }, DISPLAY_MS);
+  }
+})();
+</script>
+
+
+
+
+
+<!-- Sección Tu compra (reemplaza o pega exactamente este bloque donde quieras mostrar el carrito) -->
+<section id="tu-compra" class="cart-section highlighted-section" aria-live="polite" aria-label="Tu compra">
+  <div class="container">
+    <h2 class="section-title">Tu compra</h2>
+    <p class="section-sub">Revisa los artículos que has añadido. Más adelante podrás completar las características de la compra.</p>
+
+    <div id="cart-wrapper">
+      <div id="cart-empty" class="cart-empty">No hay artículos en el carrito</div>
+      <ul id="cart-items" class="cart-items" aria-label="Lista de artículos del carrito"></ul>
+
+      <div class="cart-footer">
+        <div class="cart-total">Total: <strong id="cart-total">0.00</strong> USD</div>
+        <div class="cart-actions">
+          <button id="cart-clear" class="btn-secondary">Vaciar carrito</button>
+          <a id="checkout-btn" class="btn-primary" href="#checkout">Continuar compra</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Estilos mínimos para la sección Tu compra (añadir a styles.css o en <head>) -->
+<style>
+/* Resalte de la sección "Tu compra" */
+.highlighted-section { border: 2px solid #25D366; background: linear-gradient(180deg, #ffffff 0%, #fbfffb 100%); padding: 18px; border-radius: 10px; margin: 20px 0; }
+.section-title { margin: 0 0 6px 0; font-size:1.4rem; color:#111; }
+.section-sub { margin:0 0 12px 0; color:#555; font-size:0.95rem; }
+
+/* Reusar estilos del carrito (si ya los tienes, evita duplicar) */
+.cart-section { max-width:900px; margin:0 auto; }
+.cart-items { list-style:none; padding:0; margin:12px 0; display:flex; flex-direction:column; gap:10px; }
+.cart-item { display:flex; gap:10px; align-items:center; padding:8px; border-radius:8px; background:#fff; border:1px solid #eee; }
+.cart-item img { width:64px; height:80px; object-fit:cover; border-radius:6px; }
+.cart-item .meta { flex:1; }
+.cart-item .qty { display:flex; gap:6px; align-items:center; }
+.btn-small { padding:6px 8px; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.cart-footer { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-top:12px; flex-wrap:wrap; }
+.btn-primary { background:#111; color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none; display:inline-block; }
+.btn-secondary { background:transparent; border:1px solid #ccc; padding:8px 10px; border-radius:8px; cursor:pointer; }
+.cart-empty { color:#666; padding:12px 0; }
+</style>
+
+<!-- Script: genera mensaje con el carrito y abre wa.me para todos los números encontrados en la página.
+     Pega este <script> justo antes de </body> (una sola vez). -->
+<script>
+(function () {
+  const CART_KEY = 'sfs_cart';
+  const FALLBACK_PHONE = '53XXXXXXXXX'; // Reemplaza por tu número en formato internacional sin '+' si quieres fallback
+
+  function loadCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+  }
+
+  function formatCurrency(n) { return Number(n).toFixed(2); }
+
+  function buildMessage(cart) {
+    if (!cart || cart.length === 0) {
+      return 'Hola, estoy interesado en realizar una compra. Por favor, contáctenme.';
+    }
+    let lines = ['Hola, quiero realizar una compra. Detalles:'];
+    let total = 0;
+    cart.forEach((it, i) => {
+      const qty = it.qty || 1;
+      const price = parseFloat(it.price || 0);
+      const subtotal = qty * price;
+      total += subtotal;
+      lines.push(`${i+1}. ${it.title} — Cant: ${qty} — Precio unit: ${formatCurrency(price)} USD — Subtotal: ${formatCurrency(subtotal)} USD`);
+    });
+    lines.push(`Total: ${formatCurrency(total)} USD`);
+    lines.push('Nombre:');
+    lines.push('Dirección:');
+    return lines.join('\n');
+  }
+
+  function extractDigits(raw) {
+    if (!raw) return '';
+    const plus = raw.trim().startsWith('+') ? '+' : '';
+    const digits = (raw.match(/\d+/g) || []).join('');
+    return (plus + digits).replace(/^\+/, ''); // wa.me requiere sin '+'
+  }
+
+  function findAllPhones() {
+    const phones = new Set();
+
+    // 1) elementos con clase contact-phone
+    document.querySelectorAll('.contact-phone').forEach(el => {
+      const txt = el.dataset.phone || el.textContent || el.getAttribute('href') || '';
+      const d = extractDigits(txt);
+      if (d) phones.add(d);
+    });
+
+    // 2) elementos con atributo data-phone
+    document.querySelectorAll('[data-phone]').forEach(el => {
+      const txt = el.dataset.phone || el.textContent || el.getAttribute('href') || '';
+      const d = extractDigits(txt);
+      if (d) phones.add(d);
+    });
+
+    // 3) enlaces tel:
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+      const href = a.getAttribute('href') || '';
+      const d = extractDigits(href);
+      if (d) phones.add(d);
+    });
+
+    // 4) enlaces wa.me o api.whatsapp.com (extraer número si aparece)
+    document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(a => {
+      const href = a.getAttribute('href') || '';
+      const m = href.match(/wa\.me\/(\+?\d+)/) || href.match(/phone=(\+?\d+)/);
+      if (m && m[1]) {
+        const d = extractDigits(m[1]);
+        if (d) phones.add(d);
+      }
+    });
+
+    // 5) buscar números en header/footer/contactos por si están en texto plano
+    const candidates = Array.from(document.querySelectorAll('header, footer, .contact, .site-footer, .site-header, .topbar, .navbar'));
+    candidates.forEach(el => {
+      const text = el.textContent || '';
+      const matches = text.match(/(\+?\d[\d\s().-]{6,}\d)/g) || [];
+      matches.forEach(m => {
+        const d = extractDigits(m);
+        if (d) phones.add(d);
+      });
+    });
+
+    // Si no se encontró ninguno, usar fallback
+    if (phones.size === 0 && FALLBACK_PHONE && FALLBACK_PHONE.match(/\d/)) {
+      phones.add(FALLBACK_PHONE.replace(/\D/g,''));
+    }
+
+    return Array.from(phones);
+  }
+
+  function openWhatsAppSequential(phones, message, delayMs = 700) {
+    if (!phones || phones.length === 0) return;
+    const encoded = encodeURIComponent(message);
+    phones.forEach((phone, idx) => {
+      const url = `https://wa.me/${phone}?text=${encoded}`;
+      setTimeout(() => {
+        window.open(url, '_blank', 'noopener');
+      }, idx * delayMs);
+    });
+  }
+
+  // Función pública que se enlaza al botón "Continuar compra"
+  window.sfs_sendCartToWhatsAppAll = function () {
+    const cart = loadCart();
+    const message = buildMessage(cart);
+    const phones = findAllPhones();
+
+    if (!phones || phones.length === 0) {
+      alert('No se encontraron números de contacto. Por favor, añade un número de WhatsApp en la página o configura FALLBACK_PHONE en el script.');
+      return;
+    }
+
+    const confirmMsg = `Se abrirán ${phones.length} ventana(s) de WhatsApp para enviar el pedido a los contactos registrados. ¿Deseas continuar?`;
+    if (!confirm(confirmMsg)) return;
+
+    openWhatsAppSequential(phones, message, 700);
+  };
+
+  // Enlazar automáticamente al botón con id="checkout-btn" si existe
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('checkout-btn');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.sfs_sendCartToWhatsAppAll();
+      });
+    }
+  });
+})();
+</script>
+
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo" class="section">
+        <h2 class="section-title">Catálogo</h2>
+        <p class="section-subtitle">
+            Algunas de nuestras piezas elegantes. Puedes editar los textos para adaptarlos a tus prendas reales.
+        </p>
+
+        <div class="catalog-grid">
+
+
+
+
+
+
+            <!-- Producto 1 (reemplaza tu bloque existente por este) -->
+<article class="product-card" data-id="p001" data-title="Bikini Amarillo" data-price="20.00" data-img="img/bikini_amarillo.JPG" aria-label="Producto Bikini Amarillo">
+  <div class="product-image" style="background-image: url('img/bikini_amarillo.JPG');" role="img" aria-label="Imagen Bikini Amarillo"></div>
+
+  <div class="product-body">
+    <div class="tag">Bikini</div>
+    <h3 class="product-name">Bikini Amarillo</h3>
+    <p class="product-price">20 USD</p>
+    <p class="product-detail">
+      Bikini amarillo elegante, ideal para playa o piscina. Corte moderno y cómodo.
+    </p>
+    <p class="product-meta">
+      Talla: S · Material: Lycra · Color: Amarillo
+    </p>
+
+    <!-- Botón Añadir al carrito: añade y navega a la sección "Tu compra" -->
+    <button class="btn-add-cart" type="button" aria-label="Añadir Bikini Amarillo al carrito" onclick="sfs_handleAddAndGo(event)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M6 6h15l-1.5 9h-11L6 6z" fill="#ffffff" />
+        <circle cx="10" cy="20" r="1.5" fill="#111111" />
+        <circle cx="18" cy="20" r="1.5" fill="#111111" />
+      </svg>
+      <span class="btn-text">Añadir</span>
+    </button>
+  </div>
+</article>
+
+<!-- Script único que automatiza añadir al carrito y actualizar la sección "Tu compra" -->
+<script>
+/* SFS Carrito ligero - funciones con prefijo sfs_ para evitar colisiones
+   - Guarda en localStorage bajo 'sfs_cart'
+   - Actualiza la sección #tu-compra (elementos: #cart-items, #cart-empty, #cart-total)
+   - Función pública para botones: sfs_handleAddAndGo(event)
+*/
+
+(function () {
+  const CART_KEY = 'sfs_cart';
+
+  // Leer carrito
+  function sfs_loadCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  // Guardar carrito y re-render
+  function sfs_saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    sfs_renderCart();
+  }
+
+  // Añadir item (incrementa qty si ya existe)
+  function sfs_addToCart(item) {
+    const cart = sfs_loadCart();
+    const found = cart.find(i => i.id === item.id);
+    if (found) {
+      found.qty = (found.qty || 0) + 1;
+    } else {
+      cart.push({ ...item, qty: 1 });
+    }
+    sfs_saveCart(cart);
+  }
+
+  // Remover item por id
+  function sfs_removeFromCart(id) {
+    let cart = sfs_loadCart();
+    cart = cart.filter(i => i.id !== id);
+    sfs_saveCart(cart);
+  }
+
+  // Actualizar cantidad
+  function sfs_updateQty(id, qty) {
+    const cart = sfs_loadCart();
+    const it = cart.find(i => i.id === id);
+    if (!it) return;
+    it.qty = Math.max(1, qty);
+    sfs_saveCart(cart);
+  }
+
+  // Calcular total
+  function sfs_calcTotal(cart) {
+    return cart.reduce((s, i) => s + (parseFloat(i.price || 0) * (i.qty || 0)), 0).toFixed(2);
+  }
+
+  // Renderizar carrito en la sección "Tu compra"
+  function sfs_renderCart() {
+    const cart = sfs_loadCart();
+    const list = document.getElementById('cart-items');
+    const empty = document.getElementById('cart-empty');
+    const totalEl = document.getElementById('cart-total');
+
+    if (!list || !empty || !totalEl) {
+      // Si la sección no existe aún, no hacer nada
+      return;
+    }
+
+    list.innerHTML = '';
+    if (cart.length === 0) {
+      empty.style.display = 'block';
+      totalEl.textContent = '0.00';
+      return;
+    }
+    empty.style.display = 'none';
+
+    cart.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'cart-item';
+      li.innerHTML = `
+        <img src="${item.img}" alt="${escapeHtml(item.title)}" />
+        <div class="meta">
+          <div class="title">${escapeHtml(item.title)}</div>
+          <div class="price">${parseFloat(item.price).toFixed(2)} USD</div>
+        </div>
+        <div class="qty">
+          <button class="btn-small btn-decrease" data-id="${item.id}" aria-label="Disminuir cantidad">-</button>
+          <div class="qty-num" data-id="${item.id}">${item.qty}</div>
+          <button class="btn-small btn-increase" data-id="${item.id}" aria-label="Aumentar cantidad">+</button>
+          <button class="btn-small btn-remove" data-id="${item.id}" aria-label="Eliminar artículo">✕</button>
+        </div>
+      `;
+      list.appendChild(li);
+    });
+
+    totalEl.textContent = sfs_calcTotal(cart);
+
+    // Listeners
+    list.querySelectorAll('.btn-increase').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.id;
+        const cart = sfs_loadCart();
+        const it = cart.find(x => x.id === id);
+        if (it) { it.qty += 1; sfs_saveCart(cart); }
+      };
+    });
+    list.querySelectorAll('.btn-decrease').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.id;
+        const cart = sfs_loadCart();
+        const it = cart.find(x => x.id === id);
+        if (it) {
+          it.qty = Math.max(1, it.qty - 1);
+          sfs_saveCart(cart);
+        }
+      };
+    });
+    list.querySelectorAll('.btn-remove').forEach(b => {
+      b.onclick = () => {
+        sfs_removeFromCart(b.dataset.id);
+      };
+    });
+  }
+
+  // Escape simple para evitar inyección en el HTML generado
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // Función pública que se llama desde el botón del producto
+  window.sfs_handleAddAndGo = function (event) {
+    const btn = event.currentTarget;
+    btn.disabled = true;
+
+    const card = btn.closest('.product-card');
+    if (!card) { btn.disabled = false; return; }
+
+    const id = card.dataset.id || crypto.randomUUID();
+    const title = card.dataset.title || card.querySelector('.product-name')?.textContent?.trim() || 'Producto';
+    const priceRaw = card.dataset.price || card.querySelector('.product-price')?.textContent?.replace(/[^\d.,]/g,'') || '0';
+    const price = parseFloat(String(priceRaw).replace(',', '.')) || 0;
+    // obtener imagen: preferir data-img, luego <img>, luego background-image
+    let img = card.dataset.img || '';
+    if (!img) {
+      const imgEl = card.querySelector('img');
+      if (imgEl) img = imgEl.getAttribute('src') || '';
+      else {
+        const bg = card.querySelector('.product-image')?.style?.backgroundImage || '';
+        img = bg.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+      }
+    }
+
+    // Añadir al carrito
+    sfs_addToCart({ id, title, price: price.toFixed(2), img });
+
+    // Feedback visual breve
+    btn.classList.add('added');
+    setTimeout(() => { btn.classList.remove('added'); btn.disabled = false; }, 700);
+
+    // Forzar render y desplazar a la sección "Tu compra"
+    sfs_renderCart();
+    const target = document.getElementById('tu-compra');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+  };
+
+  // Vaciar carrito (si existe botón)
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'cart-clear') {
+      localStorage.removeItem(CART_KEY);
+      sfs_renderCart();
+    }
+  });
+
+  // Inicializar al cargar la página (si la sección existe)
+  document.addEventListener('DOMContentLoaded', function () {
+    sfs_renderCart();
+  });
+
+  // Si el DOM ya está listo (casos donde el script se pega al final), inicializar inmediatamente
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+    sfs_renderCart();
+  }
+})();
+</script>
+
+
+
+
+<!-- Reemplaza el bloque del Producto 2 por este (mantiene la imagen tal cual; usa la misma automatización sfs_handleAddAndGo) -->
+<article class="product-card" data-id="p002" data-title="Body Blanco Elegante" data-price="25.00" data-img="img/body-blanco.jpg" aria-label="Producto Body Blanco Elegante">
+  <div class="product-image" style="background-image: url('img/body-blanco.jpg');" role="img" aria-label="Imagen Body Blanco Elegante"></div>
+
+  <div class="product-body">
+    <div class="tag">Body</div>
+    <h3 class="product-name">Body Blanco Elegante</h3>
+    <p class="product-price">25 USD</p>
+    <p class="product-detail">
+      Body blanco de tela suave y elástica, diseño ajustado que realza la figura.
+      Ideal para combinar con jeans, faldas o pantalones de vestir.
+    </p>
+    <p class="product-meta">
+      Tallas: S, M, L · Material: Poliéster y elastano · Color: Blanco
+    </p>
+
+    <!-- Botón Añadir al carrito: añade y navega a la sección "Tu compra" -->
+    <button class="btn-add-cart" type="button" aria-label="Añadir Body Blanco Elegante al carrito" onclick="sfs_handleAddAndGo(event)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M6 6h15l-1.5 9h-11L6 6z" fill="#ffffff" />
+        <circle cx="10" cy="20" r="1.5" fill="#111111" />
+        <circle cx="18" cy="20" r="1.5" fill="#111111" />
+      </svg>
+      <span class="btn-text">Añadir</span>
+    </button>
+  </div>
+</article>
+
+
+
+         <!-- Bloque listo para pegar: CSS + Producto 3 y Producto 4 -->
+<style>
+/* Estilos responsivos para las imágenes de los productos (sin recortes) */
+.product-card .product-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;            /* relación vertical adecuada para prendas */
+  max-height: 60vh;               /* limita la altura relativa a la ventana */
+  background-size: contain;       /* muestra la imagen completa sin recortar */
+  background-position: center;    /* centra la imagen dentro del contenedor */
+  background-repeat: no-repeat;   /* evita repeticiones */
+  display: block;
+  border-radius: 6px 6px 0 0;
+  background-color: #ffffff;      /* color de fondo para áreas vacías */
+  overflow: hidden;
+}
+
+/* Ajustes para pantallas muy grandes y muy pequeñas */
+@media (min-width: 1200px) {
+  .product-card .product-image {
+    aspect-ratio: 4 / 5;
+    max-height: 55vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card .product-image {
+    aspect-ratio: 3 / 4;
+    max-height: 45vh;
+  }
+}
+
+/* Mantener estructura de la tarjeta */
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+</style>
+
+<!-- Producto 3 (reemplaza el bloque existente por este; mantiene la imagen tal cual y usa la automatización sfs_handleAddAndGo) -->
+<article class="product-card" data-id="p003" data-title="Vestido Elegante Rosado" data-price="30.00" data-img="img/vestido-elegante rosado.jpg" aria-label="Producto Vestido Elegante Rosado">
+  <div class="product-image" style="background-image: url('img/vestido-elegante rosado.jpg');" role="img" aria-label="Imagen Vestido Elegante Rosado"></div>
+
+  <div class="product-body">
+    <div class="tag">Vestido</div>
+    <h3 class="product-name">Vestido Elegante Rosado</h3>
+    <p class="product-price">30 USD</p>
+    <p class="product-detail">
+      Vestido corto de corte entallado en color rosado, tejido ligero con forro interior.
+      Escote discreto y detalle de drapeado en la cintura; perfecto para eventos y salidas.
+    </p>
+    <p class="product-meta">
+      Tallas: S, M, L · Material: Poliéster y forro · Color: Rosado
+    </p>
+
+    <!-- Botón Añadir al carrito: añade y navega a la sección "Tu compra" -->
+    <button class="btn-add-cart" type="button" aria-label="Añadir Vestido Elegante Rosado al carrito" onclick="sfs_handleAddAndGo(event)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M6 6h15l-1.5 9h-11L6 6z" fill="#ffffff" />
+        <circle cx="10" cy="20" r="1.5" fill="#111111" />
+        <circle cx="18" cy="20" r="1.5" fill="#111111" />
+      </svg>
+      <span class="btn-text">Añadir</span>
+    </button>
+  </div>
+</article>
+
+
+<!-- Producto 4 (reemplaza el bloque existente por este; mantiene la imagen tal cual y usa la automatización sfs_handleAddAndGo) -->
+<article class="product-card" data-id="p004" data-title="Juego de Saya Rosado" data-price="45.00" data-img="img/juego de saya-rosado.jpg" aria-label="Producto Juego de Saya Rosado">
+  <div class="product-image" style="background-image: url('img/juego de saya-rosado.jpg');" role="img" aria-label="Imagen Juego de Saya Rosado"></div>
+
+  <div class="product-body">
+    <div class="tag">Conjunto</div>
+    <h3 class="product-name">Juego de Saya Rosado</h3>
+    <p class="product-price">45 USD</p>
+    <p class="product-detail">
+      Conjunto saya y blusa en tono rosado suave, corte femenino y cómodo.
+      Saya con cierre invisible y blusa con mangas 3/4; ideal para looks casuales y formales.
+    </p>
+    <p class="product-meta">
+      Tallas: S, M, L · Material: Mezcla de algodón y poliéster · Color: Rosado
+    </p>
+
+    <!-- Botón Añadir al carrito: añade y navega a la sección "Tu compra" -->
+    <button class="btn-add-cart" type="button" aria-label="Añadir Juego de Saya Rosado al carrito" onclick="sfs_handleAddAndGo(event)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M6 6h15l-1.5 9h-11L6 6z" fill="#ffffff" />
+        <circle cx="10" cy="20" r="1.5" fill="#111111" />
+        <circle cx="18" cy="20" r="1.5" fill="#111111" />
+      </svg>
+      <span class="btn-text">Añadir</span>
+    </button>
+  </div>
+</article>
+
+
+
+        </div>
+    </section>
+
+    <!-- Detalles de las prendas / información adicional -->
+    <section id="detalles" class="section">
+        <h2 class="section-title">Detalles de nuestras prendas</h2>
+        <p class="section-subtitle">
+            Cuidamos cada detalle: desde la selección de telas hasta el acabado final, para que cada pieza se sienta única.
+        </p>
+
+        <div class="details-grid">
+            <div class="detail-box">
+                <h3 class="detail-title">Materiales de calidad</h3>
+                <p class="detail-text">
+                    Utilizamos telas seleccionadas por su caída, textura y durabilidad. 
+                    Combinamos materiales como seda sintética, encaje delicado y mezclas suaves
+                    para ofrecer comodidad y elegancia.
+                </p>
+            </div>
+            <div class="detail-box">
+                <h3 class="detail-title">Corte y confección</h3>
+                <p class="detail-text">
+                    Nuestras prendas están diseñadas para realzar la silueta femenina con cortes
+                    limpios, entalles sutiles y detalles que marcan la diferencia, como escotes
+                    cuidados y terminaciones finas.
+                </p>
+            </div>
+            <div class="detail-box">
+                <h3 class="detail-title">Tallas y ajuste</h3>
+                <p class="detail-text">
+                    Trabajamos con un rango de tallas pensado para adaptarse a diferentes cuerpos.
+                    Cada prenda incluye información de tallaje para ayudarte a elegir el ajuste ideal.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre nosotras -->
+    <section id="nosotras" class="section about">
+        <div class="about-inner">
+            <h2 class="section-title" style="color:#f7f4f8;">Sobre Shop Fashion Sister</h2>
+            <p>
+                Shop Fashion Sister nace del deseo de ofrecer moda femenina elegante,
+                con piezas que transmitan seguridad, estilo y personalidad.
+            </p>
+            <p>
+                Creemos que la ropa es una forma de expresión, y por eso cuidamos cada colección
+                para que encuentres prendas que te acompañen en tus momentos más importantes.
+            </p>
+            <p>
+                Nuestro enfoque está en la calidad, el diseño y la experiencia de compra,
+                para que te sientas como en una boutique, pero desde la comodidad de tu hogar.
+            </p>
+        </div>
+    </section>
+
+
+   <!-- Sección Contacto -->
+<section id="contacto" class="section contact-section">
+  <h2 class="section-title">Contacto</h2>
+  <p class="section-subtitle">Escríbenos por WhatsApp, correo o síguenos en Instagram.</p>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <h3 class="contact-label">WhatsApp 1</h3>
+      <a class="contact-link" href="https://wa.me/5353145038" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 1 +53 53145038">+53 5314 5038</a>
+    </div>
+
+    <div class="contact-item">
+      <h3 class="contact-label">WhatsApp 2</h3>
+      <a class="contact-link" href="https://wa.me/5353402105" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2 +53 53402105">+53 5340 2105</a>
+    </div>
+
+    <div class="contact-item">
+      <h3 class="contact-label">WhatsApp 3</h3>
+      <a class="contact-link" href="https://wa.me/5355951630" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 3 +53 55951630">+53 5595 1630</a>
+    </div>
+
+    <div class="contact-item">
+      <h3 class="contact-label">Correo</h3>
+      <a class="contact-link" href="mailto:ym3398094@gmail.com" aria-label="Correo ym3398094@gmail.com">ym3398094@gmail.com</a>
+    </div>
+
+    <div class="contact-item">
+      <h3 class="contact-label">Instagram</h3>
+      <a class="contact-link" href="#" aria-label="Instagram Shop Fashion Sister">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- Estilos mínimos para la sección de contacto -->
+<style>
+.contact-section {
+  padding: 28px 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.contact-item {
+  background: #ffffff;
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.contact-label {
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.contact-link {
+  display: inline-block;
+  color: #0a66c2;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.contact-link:hover,
+.contact-link:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Ajustes móviles */
+@media (max-width: 480px) {
+  .contact-section { padding: 20px 12px; }
+  .contact-item { padding: 10px; }
+}
+</style>
+
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        © <span id="year"></span> Shop Fashion Sister · Moda femenina elegante
+    </footer>
+
+    <script>
+        // Año automático en el pie de página
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
